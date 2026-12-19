@@ -1,0 +1,31 @@
+{
+  "name": "spatial_mod_K3_s0",
+  "args": {
+    "arch": "spatial",
+    "stem": "modified",
+    "cond": "K3",
+    "seed": 0,
+    "epochs": 20,
+    "patience": 5,
+    "bs": 32,
+    "lr": 0.0001,
+    "wd": 0.0001,
+    "workers": 6,
+    "device": "auto",
+    "amp": false,
+    "limit": 0,
+    "no_pretrained": false,
+    "tag": "",
+    "runs_dir": "/Users/icimidemirag/Desktop/project/specgate-ai-image-detection/runs"
+  },
+  "device": "mps",
+  "params_total": 11300417,
+  "params_trainable": 11300417,
+  "best_epoch": 13,
+  "best_val_auc": 0.9984864672364673,
+  "epochs_run": 18,
+  "train_seconds": 12007.500226020813,
+  "n_train": 16858,
+  "n_val": 1872,
+  "torch_version": "2.15.0"
+}

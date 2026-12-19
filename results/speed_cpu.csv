@@ -1,0 +1,4 @@
+model,parametre (M),ms/görüntü (ort),ms/görüntü (std),görüntü/s
+SpecGate,11.76,271.67,26.77,3.7
+Uzamsal kol,11.3,251.0,12.33,4.0
+Standart ResNet-18,11.31,27.34,5.1,36.6

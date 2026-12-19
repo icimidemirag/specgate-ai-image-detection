@@ -1,0 +1,8 @@
+config,params_M,best_epoch,train_hours_total
+dual_mod_K1,11.756,16.0 ± 3.0,11.72
+spatial_mod_K1,11.3,13.7 ± 1.2,10.62
+dual_mod_K2,11.756,9.7 ± 3.8,8.92
+spatial_mod_K2,11.3,7.3 ± 2.5,6.97
+dual_mod_K3,11.756,13.7 ± 6.0,10.53
+spatial_mod_K3,11.3,13.0 ± 5.0,9.62
+spatial_std_K3,11.308,15.7 ± 5.1,1.33
