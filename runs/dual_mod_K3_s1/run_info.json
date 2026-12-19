@@ -1,0 +1,31 @@
+{
+  "name": "dual_mod_K3_s1",
+  "args": {
+    "arch": "dual",
+    "stem": "modified",
+    "cond": "K3",
+    "seed": 1,
+    "epochs": 20,
+    "patience": 5,
+    "bs": 32,
+    "lr": 0.0001,
+    "wd": 0.0001,
+    "workers": 6,
+    "device": "auto",
+    "amp": false,
+    "limit": 0,
+    "no_pretrained": false,
+    "tag": "",
+    "runs_dir": "/Users/icimidemirag/Desktop/project/specgate-ai-image-detection/runs"
+  },
+  "device": "mps",
+  "params_total": 11755555,
+  "params_trainable": 11755555,
+  "best_epoch": 8,
+  "best_val_auc": 0.9985777814303456,
+  "epochs_run": 13,
+  "train_seconds": 9394.148582220078,
+  "n_train": 16858,
+  "n_val": 1872,
+  "torch_version": "2.15.0"
+}

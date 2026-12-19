@@ -1,0 +1,24 @@
+# veri seti (Kaggle'dan indirilir, yüklenmez)
+data/
+
+# model ağırlıkları (Release olarak ayrı yüklenecek)
+**/best.pt
+**/last.pt
+*.pt
+*.pth
+
+# büyük ara çıktılar
+**/eval/*.npz
+
+# deneme eğitimleri
+runs/*_smoke/
+
+# gereksiz dosyalar
+__pycache__/
+*.pyc
+*.zip
+*.log
+.DS_Store
+.venv/
+venv/
+results/error_analysis.json

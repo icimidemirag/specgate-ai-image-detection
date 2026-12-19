@@ -1,0 +1,10 @@
+{
+  "n_removed_peak": 247,
+  "n_removed_control": 268,
+  "frac_peak": 0.01507568359375,
+  "frac_control": 0.016357421875,
+  "real_qf96_mean_logmag_peak": 7.024866104125977,
+  "real_qf96_mean_logmag_control": 7.056730270385742,
+  "fake_raw_mean_logmag_peak": 6.36265754699707,
+  "fake_raw_mean_logmag_control": 6.383820056915283
+}
