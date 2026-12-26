@@ -77,7 +77,7 @@ beş parça alınır ve olasılıkların ortalaması hesaplanır.
 * **Tepe maskesi M_P:** 8 ve 16 piksel periyotlu JPEG tepelerine karşılık gelen 247 frekans katsayısını siler. Merkeze
   yakın düşük frekanslar korunur.
 * **Kontrol maskesi M_C:** Tepe ızgarasının her iki eksende 4 katsayı kaydırılmış hâlidir; tepelerin arasına düşen 268 katsayıyı siler. İki maskenin sildiği katsayıların
-  ortalama log-genliği eşleştirilmiştir (7,10 ve 7,13).
+  ortalama log-genliği eşleştirilmiştir (gerçek görüntülerde 7,02 ve 7,06; üretilmiş görüntülerde 6,36 ve 6,38).
 * Filtre her renk kanalına Fourier düzleminde uygulanır ve görüntü geri dönüştürülür. Modelin iki kolu da aynı
   filtrelenmiş görüntüyü görür.
 
