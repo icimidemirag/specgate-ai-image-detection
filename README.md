@@ -353,6 +353,13 @@ ve `AIGEN_FIGURES` ortam değişkenleriyle değiştirilebilir.
   224×224 boyutundan küçük, 128×128'lik parçalarla test edilmiştir.
 * Model çıktısı bir olasılıktır. Adli veya hukuki kararlarda tek başına kullanılmamalıdır.
 
+## Lisans
+
+* **Kod:** [MIT Lisansı](LICENSE).
+* **Model ağırlıkları** (Releases'teki `specgate_weights_v1.zip`): [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
+  Ağırlıklar, ticari olmayan kullanım lisanslı Tiny-GenImage ile eğitildiği için ticari amaçla kullanılamaz.
+* **Veri seti:** Tiny-GenImage bu depoda yer almaz; kendi lisansına (CC BY-NC-SA 4.0) tabidir.
+
 ## Atıf
 
 Bu çalışmayı kullanırsanız lütfen şu şekilde atıf yapın:
