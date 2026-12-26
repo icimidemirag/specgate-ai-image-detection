@@ -27,7 +27,7 @@ söz konusu tepeler hedefli bir çentik filtresiyle silinerek modellerin bu ize 
   (%95 GA [0,0048, 0,0071]). Frekans kolunun AUC'ye ölçülebilir bir katkısı yoktur. Kapı, frekans koluna ortalama
   yalnızca 0,07–0,13 ağırlık verir.
 * **Hazır bir dedektör bu veride başarısız olur ve JPEG tepelerine dayanır.** ProGAN ile eğitilmiş Wang ve ark. modelleri
-  şans düzeyine yakın kalır (AUC 0,53–0,63); bunlardan birinde D anlamlı biçimde pozitiftir.
+  başarısız olur (128×128 parçalarla AUC 0,53–0,63, tam çözünürlükte 0,63–0,72); bunlardan birinde D anlamlı biçimde pozitiftir.
 
 ---
 
@@ -157,7 +157,18 @@ değerlendirilmiştir (`scripts/10_pretrained_baseline.py`; p: eğitimdeki bulan
 | Wang ve ark., p = 0,1 | ham | 0,5739 | 0,6289 | 0,0392 | 0,0353 | 0,0039 | [−0,0017, 0,0090] |
 | Wang ve ark., p = 0,1 | hizalanmış | 0,5147 | 0,5274 | −0,0028 | −0,0067 | 0,0039 | [−0,0019, 0,0087] |
 
-Yalnızca ProGAN ile eğitilen hazır modeller bu veri setinde şans düzeyine yakın kalır. p = 0,5 olan modelde D anlamlı biçimde
+Aynı modeller yazarların kendi protokolüyle, görüntüler kırpılmadan ve yeniden boyutlandırılmadan da test edilmiştir
+(`scripts/11_pretrained_fullimage.py`; filtre uygulanmaz):
+
+| Model | Test | ACC | AUC | AUC için %95 GA |
+|---|---|---|---|---|
+| Wang ve ark., p = 0,5 | ham | 0,5298 | 0,6950 | [0,6812, 0,7089] |
+| Wang ve ark., p = 0,5 | hizalanmış | 0,5200 | 0,6680 | [0,6537, 0,6813] |
+| Wang ve ark., p = 0,1 | ham | 0,5715 | 0,7178 | [0,7054, 0,7308] |
+| Wang ve ark., p = 0,1 | hizalanmış | 0,5221 | 0,6291 | [0,6157, 0,6430] |
+
+Yalnızca ProGAN ile eğitilen hazır modeller bu veri setinde başarısızdır: tam çözünürlükte AUC 0,09–0,11 artsa da
+SpecGate'in (0,96–1,00) çok gerisinde kalır ve doğruluk şans düzeyindedir. p = 0,5 olan modelde D anlamlı biçimde
 pozitiftir: SpecGate'in aksine bu model JPEG ızgarası frekanslarına, kontrol frekanslarından daha fazla dayanır.
 
 ### Model boyutu ve hız
@@ -294,6 +305,13 @@ komutları `scripts/10_pretrained_baseline.py` dosyasının başındadır:
 python scripts/10_pretrained_baseline.py --weights weights/blur_jpg_prob0.5.pth weights/blur_jpg_prob0.1.pth
 ```
 
+Aynı modeller, yazarların değerlendirme kodundaki gibi görüntüler kırpılmadan ve yeniden boyutlandırılmadan da
+test edilebilir:
+
+```bash
+python scripts/11_pretrained_fullimage.py --weights weights/blur_jpg_prob0.5.pth weights/blur_jpg_prob0.1.pth
+```
+
 Çıkarım süresi ölçümü (model ağırlığı gerektirmez):
 
 ```bash
@@ -326,6 +344,7 @@ scripts/
   08_error_analysis.py      hata analizi
   09_speed.py               çıkarım süresi ölçümü
   10_pretrained_baseline.py hazır eğitilmiş dedektörle (Wang ve ark., ResNet-50) karşılaştırma
+  11_pretrained_fullimage.py hazır dedektörün tam çözünürlüklü görüntülerle (kendi protokolüyle) testi
 run_all.sh                  tüm deneyler
 results/                    sonuç tabloları
 figures/                    şekiller
@@ -349,8 +368,8 @@ ve `AIGEN_FIGURES` ortam değişkenleriyle değiştirilebilir.
 * Kısa kenarı 128 pikselden küçük görüntüler işlenemez. Parçalar görüntünün yalnızca bir bölümünü kapsar.
 * Tepe filtresi yalnızca 8 ve 16 piksel periyotlu izleri hedefler. Kontrol maskesi tepe maskesiyle yalnızca ortalama
   log-genlik bakımından eşleştirilmiştir. Bu nedenle negatif D değerlerinin nedeni kesin olarak belirlenmemiştir.
-* Hazır dedektör olarak yalnızca ProGAN ile eğitilmiş Wang ve ark. modelleri denenmiştir. Bu modeller eğitildikleri
-  224×224 boyutundan küçük, 128×128'lik parçalarla test edilmiştir.
+* Hazır dedektör olarak yalnızca ProGAN ile eğitilmiş Wang ve ark. modelleri denenmiştir. Maskeler 128×128 için
+  tanımlı olduğundan bu modellerin tepe bağımlılığı yalnızca eğitildikleri boyuttan küçük parçalarla ölçülmüştür.
 * Model çıktısı bir olasılıktır. Adli veya hukuki kararlarda tek başına kullanılmamalıdır.
 
 ## Lisans
