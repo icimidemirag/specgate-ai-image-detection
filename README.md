@@ -64,9 +64,13 @@ JPEG'dir. Üç koşulda da **aynı görüntüler** kullanılır, yalnızca sık�
 
 | Koşul | Gerçek | Üretilmiş | Eğitimde artırım |
 |---|---|---|---|
-| **K1 – ham** | JPEG (QF 96) | PNG | kırpma, çevirme |
-| **K2 – hizalanmış** | JPEG (QF 96) | JPEG (QF 96, 4:2:0) | kırpma, çevirme |
-| **K3 – hizalanmış + artırım** | JPEG (QF 96) | JPEG (QF 96, 4:2:0) | kırpma, çevirme, rastgele JPEG (QF 70–100, p = 0,5) |
+| **K1 – ham** | JPEG (QF 96, çoğunlukla 4:4:4) | PNG | kırpma, çevirme |
+| **K2 – hizalanmış** | JPEG (QF 96, çoğunlukla 4:4:4) | JPEG (QF 96, 4:2:0) | kırpma, çevirme |
+| **K3 – hizalanmış + artırım** | JPEG (QF 96, çoğunlukla 4:4:4) | JPEG (QF 96, 4:2:0) | kırpma, çevirme, rastgele JPEG (QF 70–100, p = 0,5) |
+
+Hizalama JPEG kalitesini eşitler, ancak renk alt örneklemesini eşitlemez: seçimdeki 12.287 gerçek görüntünün 12.055'i
+(%98,1) 4:4:4, üretilmiş görüntülerin tamamı 4:2:0 ile sıkıştırılmıştır (`scripts/13_jpeg_subsampling.py`,
+`results/jpeg_subsampling.md`). Bu nedenle K2 ve K3'te iki sınıf arasında renk çözünürlüğü farkı kalmaktadır.
 
 <p align="center"><img src="figures/fig2_samples_spectra.png" width="720" alt="Örnek görüntüler ve ortalama spektrumlar"></p>
 
@@ -331,6 +335,13 @@ python scripts/09_speed.py                # GPU (CUDA / MPS)
 python scripts/09_speed.py --device cpu
 ```
 
+Ek kontroller (yeniden eğitim gerektirmez):
+
+```bash
+python scripts/12_grid_alignment.py    # test parçalarının JPEG ızgarasına hizasının etkisi
+python scripts/13_jpeg_subsampling.py  # hizalanmış verideki JPEG renk alt örneklemesi dağılımı
+```
+
 Tüm sonuç tabloları `results/tables.md` dosyasında toplanır.
 
 ### Depo yapısı
@@ -357,6 +368,8 @@ scripts/
   09_speed.py               çıkarım süresi ölçümü
   10_pretrained_baseline.py hazır eğitilmiş dedektörle (Wang ve ark., ResNet-50) karşılaştırma
   11_pretrained_fullimage.py hazır dedektörün tam çözünürlüklü görüntülerle (kendi protokolüyle) testi
+  12_grid_alignment.py      test parçalarının JPEG ızgarasına hizasının etkisi
+  13_jpeg_subsampling.py    hizalanmış verideki JPEG renk alt örneklemesi dağılımı
 splits/selection.csv        deneylerde kullanılan görüntülerin listesi
 requirements-lock.txt       deneylerde kullanılan kütüphane sürümleri
 run_all.sh                  tüm deneyler
@@ -385,8 +398,12 @@ ve `AIGEN_FIGURES` ortam değişkenleriyle değiştirilebilir.
 * Hazır dedektör olarak yalnızca ProGAN ile eğitilmiş Wang ve ark. modelleri denenmiştir. Maskeler 128×128 için
   tanımlı olduğundan bu modellerin tepe bağımlılığı yalnızca eğitildikleri boyuttan küçük parçalarla ölçülmüştür.
 * Üretilmiş görüntülerin kenar uzunlukları 8'in katı olduğundan test parçalarının tamamı 8×8'lik JPEG ızgarasıyla
-  hizalıdır; boyutları değişken olan gerçek görüntülerde bu her zaman böyle değildir. Modellerin bu farktan yararlanıp
-  yararlanmadığı sınanmamıştır.
+  hizalıdır; boyutları değişken olan gerçek görüntülerde bu her zaman böyle değildir. `scripts/12_grid_alignment.py`
+  ile yapılan testte iki sınıfın parçaları birlikte hizalı ya da birlikte 4 piksel kaydırılmış olarak test edildiğinde
+  SpecGate'in AUC değeri değişmemiştir (K2'de 0,9993'e karşı 0,9994, K3'te 0,9978'e karşı 0,9979;
+  `results/grid_alignment.md`). Modeller bu hiza farkından yararlanmamaktadır.
+* Hizalanmış veride gerçek görüntüler büyük ölçüde 4:4:4, üretilmiş görüntüler 4:2:0 ile sıkıştırılmıştır. Modeller bu
+  renk çözünürlüğü farkından yararlanmış olabileceğinden K2 ve K3'teki başarı bir miktar yüksek ölçülmüş olabilir.
 * Bootstrap güven aralıkları eğitimdeki rastgeleliği kapsamaz; yalnızca üç tohum kullanılmıştır.
 * Model çıktısı bir olasılıktır. Adli veya hukuki kararlarda tek başına kullanılmamalıdır.
 
