@@ -19,8 +19,11 @@ söz konusu tepeler hedefli bir çentik filtresiyle silinerek modellerin bu ize 
 * **Format yanlılığı gerçektir.** Ham veride eğitilen SpecGate kendi test kümesinde %99,8 doğruluğa ulaşır. Üretilmiş
   görüntüler gerçeklerle aynı kalitede JPEG'e dönüştürüldüğünde doğruluk %75,8'e düşer. Hataların neredeyse tamamı,
   üretilmiş görüntülerin gerçek sanılmasıdır.
-* **Modeller bu yanlılığı JPEG spektral tepeleri üzerinden öğrenmemiştir.** Değiştirilmiş giriş katmanlı modellerin
-  tümünde, JPEG tepelerini silmek, aynı enerjideki kontrol frekanslarını silmekten daha az zarar verir (D < 0).
+* **AUC ölçütüne göre JPEG tepelerine özgü bir bağımlılık saptanmamıştır.** Değiştirilmiş giriş katmanlı modellerin
+  hiçbirinde D anlamlı biçimde pozitif değildir; hizalanmış testte JPEG tepelerini silmek, aynı enerjideki kontrol
+  frekanslarını silmekten her zaman daha az zarar verir (D < 0). Ancak tepelerin silinmesi ham veride eğitilen
+  SpecGate'in hizalanmış testteki doğruluğunu %75,8'den %82,1'e çıkarır; tepelerin karara kısmi bir katkısı bu nedenle
+  dışlanamaz.
 * **Veri hizalaması ve JPEG artırımı dayanıklılığı artırır.** JPEG artırımıyla eğitilen modeller hem tepe hem kontrol
   filtresine karşı daha az hassastır.
 * **Değiştirilmiş giriş katmanı belirgin katkı sağlar.** Standart ResNet-18'e göre AUC +0,0059 artar
@@ -227,6 +230,9 @@ python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
+Deneylerde kullanılan sürümlerin birebir aynısını kurmak için `requirements.txt` yerine `requirements-lock.txt`
+kullanılabilir.
+
 ### Ağırlıklar
 
 [Releases](../../releases) sayfasından `specgate_weights_v1.zip` dosyasını (yaklaşık 900 MB; 21 modelin tamamı) indirip
@@ -274,6 +280,12 @@ python scripts/01_prepare_data.py --root ~/Downloads/tiny-genimage --workers 8
 Betik görüntüleri tarar, JPEG kalitelerini kestirir, kısa kenarı 128 pikselden küçük görüntüleri ve eğitim ile test
 arasındaki kopyaları çıkarır, K1/K2 seçimini ve doğrulama ayrımını yapar ve üretilmiş görüntüleri QF 96 ile sıkıştırır.
 Çıktılar `data/` altına yazılır.
+
+Makaledeki deneylerde kullanılan görüntülerin listesi `splits/selection.csv` dosyasındadır. Dosyada her görüntünün
+veri seti köküne göre göreli yolu (`rel`), üreticisi, sınıfı (0 gerçek, 1 üretilmiş) ve kümesi (`train`, `val`,
+`test`) yer alır. K1, K2 ve K3 bu aynı görüntüleri kullanır. Seçim sabit tohumla yapılsa da dosya tarama sırası
+işletim sistemine göre değişebildiğinden, betik başka bir bilgisayarda farklı görüntüler seçebilir; aynı görüntülerle
+çalışmak için hazırlanan `data/manifest_*.csv` dosyaları bu listeyle karşılaştırılabilir.
 
 ### 2. Eğitim, değerlendirme, tablolar ve şekiller
 
@@ -345,6 +357,8 @@ scripts/
   09_speed.py               çıkarım süresi ölçümü
   10_pretrained_baseline.py hazır eğitilmiş dedektörle (Wang ve ark., ResNet-50) karşılaştırma
   11_pretrained_fullimage.py hazır dedektörün tam çözünürlüklü görüntülerle (kendi protokolüyle) testi
+splits/selection.csv        deneylerde kullanılan görüntülerin listesi
+requirements-lock.txt       deneylerde kullanılan kütüphane sürümleri
 run_all.sh                  tüm deneyler
 results/                    sonuç tabloları
 figures/                    şekiller
@@ -355,7 +369,7 @@ runs/<model>/               eğitim geçmişi, süre bilgisi ve test metrikleri 
 
 Deneyler Apple M2 (16 GB) üzerinde PyTorch MPS arka ucuyla yapılmıştır: Python 3.15.2, PyTorch 2.15.0,
 torchvision 0.29.2, Pillow 13.0.0, NumPy 2.5.5, scikit-learn 1.10.0. Bir epoch değiştirilmiş girişli modellerde
-yaklaşık 11–12 dakika, standart ResNet-18'de yaklaşık 2,5 dakika sürmüştür. 21 eğitimin toplam süresi yaklaşık
+yaklaşık 11–12 dakika, standart ResNet-18'de ise tohuma göre ortalama 1,2–2,2 dakika sürmüştür. 21 eğitimin toplam süresi yaklaşık
 59,7 saattir. CUDA GPU varsa otomatik seçilir. Veri ve çıktı klasörleri `AIGEN_DATA`, `AIGEN_RUNS`, `AIGEN_RESULTS`
 ve `AIGEN_FIGURES` ortam değişkenleriyle değiştirilebilir.
 
@@ -370,6 +384,10 @@ ve `AIGEN_FIGURES` ortam değişkenleriyle değiştirilebilir.
   log-genlik bakımından eşleştirilmiştir. Bu nedenle negatif D değerlerinin nedeni kesin olarak belirlenmemiştir.
 * Hazır dedektör olarak yalnızca ProGAN ile eğitilmiş Wang ve ark. modelleri denenmiştir. Maskeler 128×128 için
   tanımlı olduğundan bu modellerin tepe bağımlılığı yalnızca eğitildikleri boyuttan küçük parçalarla ölçülmüştür.
+* Üretilmiş görüntülerin kenar uzunlukları 8'in katı olduğundan test parçalarının tamamı 8×8'lik JPEG ızgarasıyla
+  hizalıdır; boyutları değişken olan gerçek görüntülerde bu her zaman böyle değildir. Modellerin bu farktan yararlanıp
+  yararlanmadığı sınanmamıştır.
+* Bootstrap güven aralıkları eğitimdeki rastgeleliği kapsamaz; yalnızca üç tohum kullanılmıştır.
 * Model çıktısı bir olasılıktır. Adli veya hukuki kararlarda tek başına kullanılmamalıdır.
 
 ## Lisans
